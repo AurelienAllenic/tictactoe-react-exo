@@ -1,0 +1,53 @@
+.container-refresh-btn {
+    width: 100%;
+    position: relative;
+    min-height: 80px;
+
+    .refresh-btn {
+        position: absolute;
+        left: 25px;
+        top: 25px;
+        margin: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        z-index: 3;
+        cursor: pointer;
+
+        background: rgba(255, 255, 255, 0.08);
+        -webkit-backdrop-filter: blur(2px) saturate(160%) brightness(1.05);
+        backdrop-filter: blur(2px) saturate(160%) brightness(1.05);
+
+        box-shadow:
+            inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.9),
+            inset -1px -1px 1px rgba(255, 255, 255, 0.5),
+            inset 0 0 6px rgba(255, 255, 255, 0.4),
+            0 0 0 0.5px rgba(0, 0, 0, 0.12),
+            0 4px 12px rgba(0, 0, 0, 0.1);
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 2px 6px auto 6px;
+            height: 40%;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.45), transparent);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        svg {
+            display: block;
+            width: 22px;
+            height: 22px;
+            fill: rgba(0, 0, 0, 0.75);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        &:hover svg {
+            transform: rotate(180deg);
+        }
+    }
+}
