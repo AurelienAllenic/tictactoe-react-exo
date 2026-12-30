@@ -11,7 +11,6 @@ export default function Board() {
   const [errorMsg, setErrorMsg] = useState("");
   const [victoryMsg, setVictoryMsg] = useState("");
   const [players, setPlayers] = useState(null);
-  const [whosePlayerBegins, setWhosePlayerBegins] = useState(null)
 
   const { register, handleSubmit } = useForm({
     defaultValues: {
@@ -27,7 +26,7 @@ export default function Board() {
         players !== null ? (
         <div className="entire-board">
             <div className="container-refresh-btn">
-            <p className="refresh-btn"><IoIosRefresh onClick={() => handleReset(squares, setSquares, setErrorMsg)}/></p>
+            <p className="refresh-btn"><IoIosRefresh onClick={() => handleReset(squares, setSquares, setErrorMsg, players, setPlayers)}/></p>
             </div>
             <p className="current-player">
               Au tour de {players[isNext ? 1 : 0].name} ({players[isNext ? 1 : 0].sign})
@@ -49,7 +48,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
@@ -65,7 +65,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
@@ -81,7 +82,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
@@ -99,7 +101,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
@@ -115,7 +118,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
@@ -131,7 +135,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
@@ -149,7 +154,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
@@ -165,7 +171,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
@@ -181,7 +188,8 @@ export default function Board() {
                     setErrorMsg,
                     setVictoryMsg,
                     players,
-                    setVictoryMsg
+                    victoryMsg,
+                    setPlayers
                 )
                 }
             />
