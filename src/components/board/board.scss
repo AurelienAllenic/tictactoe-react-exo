@@ -66,3 +66,45 @@
         transition: all ease 0.3s;
     }
 }
+
+.container_board{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 33%;
+    width: 100%;
+    .board{
+        flex: 0 0 15%;
+        width: 100%;
+    }
+}
+
+.container_current_player{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    .current-player{
+        font-size: 20px;
+        span{
+            font-weight: 600;
+        }
+    }
+}
+
+.container_scores{
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    width: 100%;
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    .scores{
+        .scoreAndPlayer{
+            span{
+                font-weight: 600;
+            }
+        }
+    }
+}
