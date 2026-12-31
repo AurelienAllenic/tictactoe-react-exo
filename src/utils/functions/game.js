@@ -101,7 +101,9 @@ function handleWin(copie, sign, joueur, squares, setSquares, setErrorMsg, setVic
             ? { ...player, score: (player.score + 1) }
             : { ...player, score: (player.score) }
         );
-        setPlayers(nouveauxPlayers)
+         setPlayers(nouveauxPlayers)
+        /*const matchData = {players, joueur, } 
+        saveGame()*/
         setTimeout(() => {
             handleReset(squares, setSquares, setErrorMsg, nouveauxPlayers, setPlayers)
             setVictoryMsg("")
@@ -136,4 +138,67 @@ export function message(message, timeout, setErrorMsg){
         setErrorMsg("")
         }, timeout)
         setErrorMsg(message)
+}
+
+
+/** FETCH */
+
+const baseUrl = 'http://localhost:3001'
+
+/*
+export async function saveGame(data){
+    try{
+        const response = await fetch(`${baseUrl}/games`, {
+            method: "POST",
+            body: data,
+        });
+        
+        if (!response.ok) {
+        throw new Error(`Response status: ${response.status}`);
+        }
+    }
+    catch(error){
+        console.error(error.message);
+    }
+}
+*/
+
+export async function createGame(data, setGameId){
+    JSON.stringify(data)
+
+    try{
+        const response = await fetch(`${baseUrl}/games`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: data,
+        });
+        
+        if (!response.ok) {
+        throw new Error(`Response status: ${response.status}`);
+        }
+
+        setGameId(response)
+    }
+    catch(error){
+        console.error(error.message);
+    }
+}
+
+export async function loadGames(setGameResults){
+    try{
+        const response = await fetch(`${baseUrl}/games`);
+        
+        if (!response.ok) {
+        throw new Error(`Response status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        
+        setGameResults(result)
+    }
+    catch(error){
+        console.error(error.message);
+    }
 }

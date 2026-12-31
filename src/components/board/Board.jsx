@@ -1,9 +1,10 @@
 import Square from "../square/Square";
-import { useState } from "react";
-import {handleClick, handleReset, startGame } from "../../utils/functions/game";
+import { useEffect, useState } from "react";
+import {handleClick, handleReset, startGame, loadGames } from "../../utils/functions/game";
 import { IoIosRefresh } from "react-icons/io";
 import './board.scss'
 import { useForm } from 'react-hook-form'
+import PreviousScores from "../PreviousScores/PreviousScores";
 
 export default function Board() {
   const [squares, setSquares] = useState(Array(9).fill(null));
@@ -11,6 +12,8 @@ export default function Board() {
   const [errorMsg, setErrorMsg] = useState("");
   const [victoryMsg, setVictoryMsg] = useState("");
   const [players, setPlayers] = useState(null);
+  const [gamesResults, setGameResults] = useState(null)
+  const [gameId, setGameId] = useState(null)
 
   const { register, handleSubmit } = useForm({
     defaultValues: {
@@ -18,6 +21,10 @@ export default function Board() {
       player2: "",
     },
   })
+
+  useEffect(()=> {
+    loadGames(setGameResults)
+  }, [])
 
 
   return (
@@ -99,7 +106,12 @@ export default function Board() {
             </form>
         </div>
         
-    }  
+    }
+    {
+        gamesResults && (
+            <PreviousScores datas={gamesResults}/>
+        )
+    }
     </>
   );
   

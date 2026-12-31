@@ -1,0 +1,53 @@
+.container_previous_scores{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        bottom: 150px;
+        flex-direction: column;
+        gap: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        width: max-content;
+        h2{
+            font-size: 22px;
+            font-weight: 400;
+        }
+    .container_cards{
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        padding: 25px 10px;
+        background-color: rgba(1,1,1, 0.7);
+        gap: 25px;
+        width: 100%;
+        .container_recap_game{
+            position: relative;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 10px;
+            row-gap: 20px;
+            width: 100%;
+            z-index: 1;
+            .container_recap_element{
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin: 0 50px;
+                position: relative;
+                .container_icon_recap{
+                    svg{
+                        width: 20px;
+                        height: 20px;
+                        fill: white;
+                    }
+                }
+                .container_info_recap{
+                    color: white;
+                }
+            }
+        }
+    }    
+}
