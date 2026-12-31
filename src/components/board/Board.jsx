@@ -41,7 +41,7 @@ export default function Board() {
         <div className="entire-board">
 
             <div className="container-refresh-btn">
-                <p className="refresh-btn"><IoIosRefresh onClick={() => handleReset(squares, setSquares, setErrorMsg, players, setPlayers)}/></p>
+                <p className="refresh-btn"><IoIosRefresh onClick={() => handleReset(squares, setSquares, setErrorMsg, players, setPlayers, setGameId)}/></p>
             </div>
 
             <div className="container_current_player">
@@ -72,7 +72,9 @@ export default function Board() {
                                     setVictoryMsg,
                                     players,
                                     victoryMsg,
-                                    setPlayers
+                                    setPlayers,
+                                    setGameId,
+                                    gameId
                                 )
                                 }
                         />
@@ -91,7 +93,7 @@ export default function Board() {
         </>
         ) : 
         <div className="container-first-intels">
-            <form onSubmit={handleSubmit((data) => startGame(data, setPlayers, players))}>
+            <form onSubmit={handleSubmit((data) => startGame(data, setPlayers, setGameId))}>
                 <input
                 {...register("player1", { minLength: 2 })}
                 placeholder="Joueur 1"
